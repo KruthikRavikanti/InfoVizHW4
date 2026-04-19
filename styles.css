@@ -1,0 +1,319 @@
+/* two items to opposite sides https://stackoverflow.com/questions/18861474/how-to-i-position-two-elements-on-opposite-sides-of-a-table-cell */
+/* columns: https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/columns */
+/* color gradient https://www.w3schools.com/css/css3_gradients.asp */
+/* header + colors inspired by hw1 */
+:root {
+    --accent-color: #DAA520;
+    --accent-color-2: #fbecda;
+    --text-color-light: #f9fafb;
+    --background-color-dark: #4b4949;
+    --background-color-dark-hover: #918a8a;
+    --text-color-dark: #201f1f;
+    --background-color-light: #adacac;
+    /* --background-color-lighter: #c0bebe; */
+    /* --background-color-lightest: #f2efef; */
+    /* --chart-background-color: #d9d6d4; */
+    --lower-section-color: #383636;
+    --chart-background-color: #e9e5e3;
+    --background-color-darker: #1e1e1e;
+    --navbar-hover: rgb(251, 135, 18);
+    --box-shadow-color: #212121;
+    /* --navbar-color: #db7e67; */
+    --navbar-color: linear-gradient(to right, rgb(228, 137, 0) , rgba(255, 89, 0, 0.889));
+}
+body {
+    font-family: 'Raleway', sans-serif;
+    background-color: rgb(255, 255, 255);
+    margin: 0;
+    padding: 0;
+    background-color: var(--background-color-darker);
+}
+.player-section {
+    background-color: var(--background-color-darker);
+    padding: 20px;
+}
+.lower-section {
+    background-color: var(--lower-section-color);
+    padding: 10px 20px;
+    margin: 0 auto;
+}
+
+/* general */
+.row {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.chart {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 20px;
+    margin: 20px 0 20px 0;
+    background-color: var(--chart-background-color);
+    box-shadow: #212121 3px 3px;
+    border-radius: 10px;
+}
+.chart svg {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+/* header */
+.header {
+    background: var(--navbar-color);
+    border-radius: 80px;
+    margin: 15px 80px 0px 80px;
+    top: 0;
+}
+.navbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+.navbar h3 a {
+    color: var(--text-color-light);
+    text-decoration: none;
+    padding-left: 20px;
+}
+.navbar h5 {
+    color: var(--text-color-light);
+    padding-right: 20px;
+    font-style: italic;
+}
+.main-nav a {
+    display: flex;
+    text-decoration: none;
+    font-weight: bold;
+    color: var(--text-color-light);
+    padding: 5px 20px;
+}
+.main-nav a:hover {
+    border-radius: 60px;
+    background: var(--navbar-hover);
+}
+.navbar ul {
+    display: flex;
+}
+.navbar ul li {
+    list-style: none;
+    padding: 0 3px;
+}
+
+/* player-section */
+.scroll {
+    min-height: 0px;
+    max-height: 300px;
+    overflow-y: scroll;
+    width: 95%;
+    margin: 0 auto;
+}
+#pokemon-list {
+    text-align: center;
+    columns: 6;
+    column-gap: 10px;
+}
+.pokemon-entry:hover, .pokemon-entry.selected {
+    color: var(--accent-color-2);
+    background-color: var(--background-color-dark-hover);
+}
+.pokemon-entry {
+    cursor: pointer;
+    font-size: 14px;
+    border: 2px solid var(--background-color-darker);
+    padding: 10px;
+    border-radius: 5px;
+    margin: 0;
+    color: var(--text-color-light);
+    background-color: var(--background-color-dark);
+}
+.opposite-sides {
+    display: flex;
+    justify-content: space-between;
+}
+.filter {
+    background-color: var(--background-color-dark);
+    color: var(--text-color-light);
+    text-align: center;
+    font-weight: bold;
+    font-style: italic;
+    font-size: 15px;
+    border: none;
+    padding: 10px 60px;
+    margin: 0 40px 10px 0;
+    border-radius: 5px 5px 0 0;
+    cursor: pointer;
+}
+.filter:hover {
+    color: var(--accent-color-2);
+    background-color: var(--background-color-dark-hover);
+}
+.filter-heading {
+    background-color: var(--background-color-darker);
+    color: var(--text-color-light);
+    font-weight: bold;
+    font-size: 16px;
+    border: none;
+    padding: 10px 60px;
+    margin: 0px 10px 10px 0;
+    border-radius: 10px;
+}
+
+/* summary */
+.summary {
+    background-color: var(--chart-background-color);
+    color: var(--text-color-dark);
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: var(--box-shadow-color) 3px 3px;
+    text-align: center;
+}
+.summary h2 {
+    margin-top: 0;
+}
+.summary p {
+    margin: 5px 0;
+    font-size: 16px;
+}
+.summary img {
+    width: 60%;
+}
+
+/* tooltip */
+.tooltip {
+    text-align: center;
+    position: fixed;
+    pointer-events: none;
+    padding: 0px 10px 10px 10px;
+    background: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 6px 16px rgba(0,0,0,0.15);
+    font-size: 12px;
+    opacity: 0;
+    transition: opacity 0.1s ease;
+}
+.tooltip p:nth-child(1) {
+    font-weight: bold;
+}
+.tooltip.visible {
+    opacity: 1;
+}
+
+.bar {
+    cursor: pointer;
+    transition: opacity 0.15s ease;
+}
+
+.bar:hover {
+    opacity: 0.80;
+}
+
+.bar.dimmed {
+    opacity: 0.35;
+}
+.axis-label {
+    font-size: 14px;
+    fill: #333333;
+}
+
+/* compare */
+.section-width {
+    margin: 0 auto;
+    width: 95%;
+}
+.compare-dropdowns {
+    display: flex;
+    gap: 30px;
+}
+.compare-dropdown {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    color: var(--text-color-light);
+}
+.compare-dropdown label {
+    font-weight: bold;
+    font-size: 14px;
+}
+.compare-select {
+    background-color: var(--background-color-dark);
+    color: var(--text-color-light);
+    border: none;
+    border-radius: 6px;
+    padding: 10px 14px;
+    width: 180px;
+    cursor: pointer;
+}
+.compare-select:hover {
+    background-color: var(--background-color-dark-hover);
+}
+.compare-card {
+    margin: 20px 0;
+    background-color: var(--chart-background-color);
+    color: var(--text-color-dark);
+    border-radius: 10px;
+    padding: 20px;
+    width: 32%;
+    box-shadow: var(--box-shadow-color) 3px 3px;
+    text-align: center;
+}
+.compare-card h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+}
+.compare-card h2 {
+    margin: 10px 0;
+}
+.compare-card p {
+    margin: 5px 0;
+    font-size: 15px;
+}
+.compare-card img {
+    width: 55%;
+    max-width: 140px;
+}
+.compare-wide-chart {
+    width: 100%;
+}
+.compare-mini-chart {
+    width: 32%;
+}
+.compare-table-card {
+    width: 40%;
+    max-height: 500px;
+    overflow-y: auto;
+}
+.move-table {
+    border-collapse: collapse;
+    font-size: 14px;
+    background-color: var(--chart-background-color);
+}
+.move-table th, .move-table td {
+    border-bottom: 1px solid #cccccc;
+    padding: 8px 10px;
+    text-align: left;
+    color: var(--text-color-dark);
+}
+.move-table th {
+    position: sticky;
+    top: 0;
+    background-color: var(--chart-background-color);
+}
+#compare-shared-bar, #compare-scatter, #compare-unique-0,
+#compare-unique-1, #compare-unique-2, #move-table {
+    width: 100%;
+}
+.type-icons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+}
+.type-icon {
+    width: 22px;
+    height: 22px;
+}

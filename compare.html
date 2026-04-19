@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Compare Pokemon</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="navbar">
+          <h3><a href="#top">Pokemon Explorer</a></h3>
+          <nav class="main-nav">
+            <ul>
+              <li><a href="index.html">Characters</a></li>
+              <li><a href="compare.html">Compare</a></li>
+            </ul>
+          </nav>
+          <h5>Last Updated May 2026</h5>
+        </div>
+    </header>
+
+    <div class="player-section">
+        <div class="row opposite-sides section-width">
+            <div class="compare-dropdowns">
+                <div class="compare-dropdown">
+                    <label for="compare-select-0">Pokemon 1</label>
+                    <select id="compare-select-0" class="compare-select"></select>
+                </div>
+                <div class="compare-dropdown">
+                    <label for="compare-select-1">Pokemon 2</label>
+                    <select id="compare-select-1" class="compare-select"></select>
+                </div>
+                <div class="compare-dropdown">
+                    <label for="compare-select-2">Pokemon 3</label>
+                    <select id="compare-select-2" class="compare-select"></select>
+                </div>
+            </div>
+
+            <div class="compare-dropdown">
+                <label for="compare-mode">Mode</label>
+                <select id="compare-mode" class="compare-select">
+                    <option value="similar">Similar Moves</option>
+                    <option value="deep-dive">Moves Deep-dive</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <div class="lower-section">
+        <div class="row">
+            <div class="compare-card">
+                <h4>Pokemon 1</h4>
+                <img id="compare-image-0" alt="Pokemon 1">
+                <h2 id="compare-name-0"></h2>
+                <p id="compare-types-0"></p>
+                <p id="compare-abilities-0"></p>
+                <p id="compare-height-0"></p>
+                <p id="compare-weight-0"></p>
+                <p id="compare-base-total-0"></p>
+                <p id="compare-evolution-stage-0"></p>
+                <p id="compare-evolution-family-0"></p>
+            </div>
+
+            <div class="compare-card">
+                <h4>Pokemon 2</h4>
+                <img id="compare-image-1" alt="Pokemon 2">
+                <h2 id="compare-name-1"></h2>
+                <p id="compare-types-1"></p>
+                <p id="compare-abilities-1"></p>
+                <p id="compare-height-1"></p>
+                <p id="compare-weight-1"></p>
+                <p id="compare-base-total-1"></p>
+                <p id="compare-evolution-stage-1"></p>
+                <p id="compare-evolution-family-1"></p>
+            </div>
+
+            <div class="compare-card">
+                <h4>Pokemon 3</h4>
+                <img id="compare-image-2" alt="Pokemon 3">
+                <h2 id="compare-name-2"></h2>
+                <p id="compare-types-2"></p>
+                <p id="compare-abilities-2"></p>
+                <p id="compare-height-2"></p>
+                <p id="compare-weight-2"></p>
+                <p id="compare-base-total-2"></p>
+                <p id="compare-evolution-stage-2"></p>
+                <p id="compare-evolution-family-2"></p>
+            </div>
+        </div>
+
+        <div id="similar-section">
+            <div class="row">
+                <div class="chart compare-wide-chart" id="compare-shared-bar"></div>
+            </div>
+            <div class="row">
+                <div class="chart compare-mini-chart" id="compare-unique-0"></div>
+                <div class="chart compare-mini-chart" id="compare-unique-1"></div>
+                <div class="chart compare-mini-chart" id="compare-unique-2"></div>
+            </div>
+        </div>
+
+        <div id="deep-dive-section" style="display: none;">
+            <div class="row">
+                <div class="chart compare-wide-chart" id="compare-scatter" style="width: 60%;"></div>
+                <div class="chart compare-table-card">
+                    <div id="move-table"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script type="module" src="compareDisplay.js"></script>
+</body>
+</html>

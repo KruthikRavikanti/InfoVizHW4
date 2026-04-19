@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pokemon Explorer</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <header class="header">
+        <div class="navbar">
+          <h3><a href="#top">Pokemon Explorer</a></h3>
+          <nav class="main-nav">
+            <ul>
+              <li><a href="index.html">Characters</a></li>
+              <li><a href="compare.html">Compare</a></li>
+            </ul>
+          </nav>
+          <h5>Last Updated April 2026</h5>
+        </div>
+    </header>
+
+    <div class="player-section">
+        <div class="opposite-sides">
+            <div>
+                <button class="filter-heading">Select Pokemon</button>
+                <select id="sort-type" class="filter">
+                    <option value="all">All Types</option>
+                    <option value="bug">Bug</option>
+                    <option value="dark">Dark</option>
+                    <option value="dragon">Dragon</option>
+                    <option value="electric">Electric</option>
+                    <option value="fairy">Fairy</option>
+                    <option value="fighting">Fighting</option>
+                    <option value="fire">Fire</option>
+                    <option value="flying">Flying</option>
+                    <option value="ghost">Ghost</option>
+                    <option value="grass">Grass</option>
+                    <option value="ground">Ground</option>
+                    <option value="ice">Ice</option>
+                    <option value="normal">Normal</option>
+                    <option value="poison">Poison</option>
+                    <option value="psychic">Psychic</option>
+                    <option value="rock">Rock</option>
+                    <option value="steel">Steel</option>
+                    <option value="water">Water</option>
+                </select>
+            </div>
+            <button id="hide" class="filter">-- Hide --</button>
+        </div>
+        <div class="scroll">
+            <div id="pokemon-list"></div>
+        </div>
+    </div>
+    
+    <div class="lower-section">
+        <div class="row" style="justify-content: center;">
+            <div class="summary" style="width: 16%">
+                <img id="pokemon-image" src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/pokemon/1.png" alt="Bulbasaur">
+                <h2 id="summary-name"></h2>
+                <p id="summary-types"></p>
+                <p id="summary-abilities"></p>
+                <p id="summary-height"></p>
+                <p id="summary-weight"></p>
+                <p id="summary-base-total"></p>
+                <p id="summary-evolution-stage"></p>
+                <p id="summary-evolution-family"></p>
+            </div>
+
+            <div class="chart" id="bar"></div>
+        </div>
+        <div class="row">
+            <div class="chart" id="scatter"></div>
+            <div class="chart" id="hist-bar"></div>
+        </div>
+        <div class="row">
+            <div class="chart" id="stacked-bar"></div>
+            <div class="chart">
+                <div id="pie"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://d3js.org/d3.v7.min.js"></script>
+    <script type="module" src="pokemonDisplay.js"></script>
+</body>
+</html>
+
+<!-- link pages https://www.w3schools.com/html/html_links.asp -->
